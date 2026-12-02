@@ -1,9 +1,7 @@
 {
   "mcpServers": {
     "sinogate": {
-      "type": "http",
-      "url": "https://sinogate.ai/mcp",
-      "bearer_token_env_var": "SINOGATE_API_KEY"
+      "url": "https://sinogate.ai/mcp"
     }
   }
 }
