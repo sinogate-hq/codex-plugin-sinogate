@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "name": "sinogate",
+  "description": "SinoGate: Generate and edit images and videos, chat with models, and compare models via remote Streamable HTTP MCP (https://sinogate.ai/mcp) with live catalog and USD pricing.",
+  "author": {
+    "name": "SinoGate"
+  },
+  "license": "Proprietary",
+  "mcpServers": "./.mcp.json"
+}

@@ -1,0 +1,20 @@
+{
+  "name": "sinogate",
+  "interface": {
+    "displayName": "SinoGate"
+  },
+  "plugins": [
+    {
+      "name": "sinogate",
+      "source": {
+        "source": "local",
+        "path": "./plugins/sinogate"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
