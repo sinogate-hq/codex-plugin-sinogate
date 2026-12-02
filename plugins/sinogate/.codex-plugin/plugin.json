@@ -1,10 +1,26 @@
 {
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": "sinogate",
   "description": "SinoGate: Generate and edit images and videos, chat with models, and compare models via remote Streamable HTTP MCP (https://sinogate.ai/mcp) with live catalog and USD pricing.",
   "author": {
     "name": "SinoGate"
   },
   "license": "Proprietary",
-  "mcpServers": "./.mcp.json"
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "SinoGate",
+    "shortDescription": "AI chat, images, video",
+    "logo": "./assets/sinogate-icon.png",
+    "composerIcon": "./assets/sinogate-icon.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "SinoGate",
+        "shortDescription": "AI chat, images, video",
+        "logo": "./assets/sinogate-icon.png",
+        "composerIcon": "./assets/sinogate-icon.png"
+      }
+    }
+  }
 }
