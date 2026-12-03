@@ -1,15 +1,27 @@
 {
-  "version": "1.0.1",
+  "version": "1.0.2",
   "name": "sinogate",
   "description": "SinoGate: Generate and edit images and videos, chat with models, and compare models via remote Streamable HTTP MCP (https://sinogate.ai/mcp) with live catalog and USD pricing.",
   "author": {
-    "name": "SinoGate"
+    "name": "SinoGate",
+    "url": "https://sinogate.ai"
   },
+  "homepage": "https://sinogate.ai",
+  "repository": "https://github.com/sinogate-hq/codex-plugin-sinogate",
   "license": "Proprietary",
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "SinoGate",
     "shortDescription": "AI chat, images, video",
+    "developerName": "SinoGate",
+    "category": "Productivity",
+    "websiteURL": "https://sinogate.ai",
+    "privacyPolicyURL": "https://sinogate.ai/docs/legal/privacy",
+    "termsOfServiceURL": "https://sinogate.ai/docs/legal/terms",
+    "defaultPrompt": [
+      "Generate a 2K editorial illustration of a futuristic library with SinoGate",
+      "Generate a 5-second vertical 9:16 cyberpunk rain street video with SinoGate"
+    ],
     "logo": "./assets/sinogate-icon.png",
     "composerIcon": "./assets/sinogate-icon.png"
   },
@@ -18,6 +30,11 @@
       "interface": {
         "displayName": "SinoGate",
         "shortDescription": "AI chat, images, video",
+        "developerName": "SinoGate",
+        "category": "Productivity",
+        "websiteURL": "https://sinogate.ai",
+        "privacyPolicyURL": "https://sinogate.ai/docs/legal/privacy",
+        "termsOfServiceURL": "https://sinogate.ai/docs/legal/terms",
         "logo": "./assets/sinogate-icon.png",
         "composerIcon": "./assets/sinogate-icon.png"
       }
