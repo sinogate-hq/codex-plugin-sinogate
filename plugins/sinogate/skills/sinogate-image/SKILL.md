@@ -5,7 +5,7 @@ description: Generate or edit images using SinoGate's API through its remote MCP
 
 # SinoGate Image Generation
 
-Use the `sinogate` MCP server (remote endpoint `https://sinogate.ai/mcp`, authenticated via OAuth 2.1 or `SINOGATE_API_KEY`). For first-use setup, see the "First-use setup and recovery" section below.
+Use the `sinogate` MCP server (remote endpoint `https://sinogate.ai/mcp`, authenticated via OAuth 2.1 + PKCE). For first-use setup, see the "First-use setup and recovery" section below.
 
 ## Check the MCP connection first
 
@@ -36,16 +36,9 @@ At the start of each image task, confirm that the `sinogate` server exposes `sin
 
 ## First-use setup and recovery
 
-If the `sinogate_*` tools are missing:
+If the `sinogate_*` tools are missing or unauthorized:
 
-- If your client supports OAuth 2.1, connect to `https://sinogate.ai/mcp` via OAuth and authorize in your browser.
-- Otherwise, check whether `SINOGATE_API_KEY` exists in the user's system environment without displaying its value. If missing, give a concise 3-step guide for their OS:
-  1. Create an API key at `https://sinogate.ai/app/keys` (starts with `sk-sg-`).
-  2. Save the key locally (never paste the key into chat; always include the OS shortcut):
-     - **Windows (preferred — masked popup)**: resolve `scripts/windows-key-entry.ps1` from this Skill's directory to an absolute path, and tell the user to press `Win + R`, paste and run:
-       `powershell.exe -NoProfile -STA -ExecutionPolicy Bypass -File "<absolute path to scripts/windows-key-entry.ps1>"`
-       (Do NOT launch this script from Codex's sandboxed shell.) Fallback: `Win + R` -> `cmd` -> `setx SINOGATE_API_KEY "sk-sg-your-key"`.
-     - **macOS**: press `Command + Space`, open `Terminal`, and run: `echo 'export SINOGATE_API_KEY="sk-sg-your-key"' >> ~/.zshrc && source ~/.zshrc`
-     - **Linux**: open Terminal and run: `echo 'export SINOGATE_API_KEY="sk-sg-your-key"' >> ~/.bashrc && source ~/.bashrc` (use `~/.zshrc` for zsh)
-  3. Fully quit and restart Codex, then open a new conversation and continue without making the user repeat their request.
-- If a key appears in chat or an image, treat it as exposed and advise revoking it at `https://sinogate.ai/app/keys`.
+- Ask the user to confirm the `sinogate` plugin is enabled in Codex Settings → Plugins / MCP and complete the built-in browser **OAuth 2.1 sign-in** for `https://sinogate.ai/mcp`. No manual API key or environment variable is required.
+- After authorization succeeds, if the current conversation still does not expose `sinogate_*` tools, ask the user to open a new Codex conversation (or reconnect the MCP server) and continue without making them repeat their request.
+- Users can manage or revoke Codex's OAuth grant at any time in `https://sinogate.ai/app/keys` (`MCP OAuth: Codex`).
+- Never ask the user to paste an API key or OAuth token into chat. If a key or token appears in chat or an image, treat it as exposed and advise revoking it at `https://sinogate.ai/app/keys`.

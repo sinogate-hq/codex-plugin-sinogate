@@ -5,7 +5,7 @@ description: Generate, edit, track, and download videos through SinoGate's API. 
 
 # SinoGate Video
 
-Use the `sinogate` MCP server (remote endpoint `https://sinogate.ai/mcp`, authenticated via OAuth 2.1 or `SINOGATE_API_KEY`) to create, edit, and retrieve videos.
+Use the `sinogate` MCP server (remote endpoint `https://sinogate.ai/mcp`, authenticated via OAuth 2.1 + PKCE) to create, edit, and retrieve videos.
 
 ## Check the MCP connection first
 
@@ -32,4 +32,4 @@ At the start of each video task, confirm that the `sinogate` server exposes `sin
 
 ## First-use setup
 
-If `sinogate_*` tools are missing, connect via OAuth 2.1 at `https://sinogate.ai/mcp`, or set `SINOGATE_API_KEY` from `https://sinogate.ai/app/keys` (Windows: `Win + R` -> `powershell.exe -NoProfile -STA -ExecutionPolicy Bypass -File "<absolute path to scripts/windows-key-entry.ps1>"`, or `setx SINOGATE_API_KEY "sk-sg-your-key"`; macOS: `Command + Space` -> `Terminal` -> `echo 'export SINOGATE_API_KEY="sk-sg-your-key"' >> ~/.zshrc && source ~/.zshrc`), then fully restart Codex.
+If `sinogate_*` tools are missing or unauthorized, enable the `sinogate` plugin in Codex Settings → Plugins / MCP and complete the built-in browser **OAuth 2.1 sign-in** for `https://sinogate.ai/mcp` (no manual API key or environment variable required), then open a new Codex conversation if needed. Users can manage or revoke access at `https://sinogate.ai/app/keys` (`MCP OAuth: Codex`). Never ask the user to paste an API key or token into chat.
